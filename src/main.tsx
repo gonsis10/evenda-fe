@@ -1,10 +1,15 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.tsx'
+import "./index.css";
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+
+import { AppRouter } from "./AppRouter";
+import { AuthProvider } from "./contexts/AuthContext";
+
+createRoot(document.getElementById("root")!).render(
+    <StrictMode>
+        <AuthProvider>
+            <AppRouter />
+        </AuthProvider>
+    </StrictMode>
+);
